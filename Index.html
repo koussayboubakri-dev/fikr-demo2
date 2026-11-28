@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fikr Academy | Modular Curriculum Platform</title>
+    <link rel="stylesheet" href="Fikr-css2.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="#top" class="logo">
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 32 32"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect x="2" y="2" width="28" height="28" rx="8" fill="#18181B" />
+            <path
+              d="M11 10H22M11 16H19M11 10V23"
+              stroke="#FAF8F3"
+              stroke-width="2.6"
+              stroke-linecap="round"
+            />
+            <circle cx="21" cy="21" r="2.5" fill="#D97706" />
+          </svg>
+          <span>Fikr Academy</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+          ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+          <a href="#catalog" class="nav-item">Curriculum</a>
+          <a href="#workspace" class="nav-item">Lesson Player</a>
+          <a href="#progress" class="nav-item">My Progress</a>
+          <button type="button" class="nav-studio-btn" id="toggleStudioBtn">
+            + Curriculum Studio
+          </button>
+          <span class="user-badge" id="userBadge" hidden></span>
+          <button type="button" class="btn-ghost nav-auth-btn" id="openAuthBtn">
+            Log In
+          </button>
+          <button
+            type="button"
+            class="btn-ghost nav-auth-btn"
+            id="logoutBtn"
+            hidden
+          >
+            Log Out
+          </button>
+          <button type="button" class="nav-cta open-modal">Join Cohort</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="badge"
+              >Native Language • Local Culture • Future Tech</span
+            >
+            <h1>Teaching Kids How to Think, Not Just What to Memorize</h1>
+            <p class="hero-sub">
+              A structured learning platform built around modular lessons,
+              guided practice, and creative building challenges.
+            </p>
+            <div class="hero-actions">
+              <a href="#catalog" class="btn-primary">Browse Modules</a>
+              <button type="button" class="btn-secondary" id="heroStudioBtn">
+                Open Curriculum Studio
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="stat-card">
+              <span class="stat-num" id="heroModuleCount">0 Modules</span>
+              <h3>Modular Architecture</h3>
+              <p>
+                Add new tracks, lessons, and challenges anytime via JSON or UI.
+              </p>
+            </div>
+            <div class="stat-card offset-card">
+              <span class="stat-num" id="heroCompletedCount">0 Completed</span>
+              <h3>Persistent Mastery</h3>
+              <p>
+                Tracks learner completion, skill tags, and mini-project logs.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Curriculum Builder Studio -->
+      <section id="studioSection" class="section-block studio-bg" hidden>
+        <div class="container">
+          <div class="studio-header">
+            <div>
+              <span class="eyebrow">Instructor & Authoring Engine</span>
+              <h2 class="section-title">Curriculum Studio</h2>
+              <p class="studio-sub">
+                Create new modules or lessons, or export/import your curriculum
+                as a portable <code>.json</code> file.
+              </p>
+            </div>
+
+            <div class="studio-io">
+              <button type="button" class="btn-secondary" id="exportJsonBtn">
+                Export JSON
+              </button>
+              <label class="btn-secondary file-label">
+                Import JSON
+                <input type="file" id="importJsonInput" accept=".json" hidden />
+              </label>
+              <button type="button" class="btn-ghost" id="resetDataBtn">
+                Reset Defaults
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-grid">
+            <form id="addModuleForm" class="studio-card">
+              <h3>1. Add New Module</h3>
+              <div class="form-group">
+                <label for="modTitle">Module Title</label>
+                <input
+                  type="text"
+                  id="modTitle"
+                  placeholder="e.g. Algorithmic Thinking"
+                  required
+                />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="modTrack">Age Track</label>
+                  <select id="modTrack">
+                    <option value="junior">Ages 7–10 (Foundation)</option>
+                    <option value="builder">Ages 11–14 (Builder)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="modSkill">Core Skill Tag</label>
+                  <input
+                    type="text"
+                    id="modSkill"
+                    placeholder="e.g. Decomposition"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="modDesc">Module Summary</label>
+                <textarea
+                  id="modDesc"
+                  rows="2"
+                  placeholder="What core capability does this module build?"
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary full-btn">
+                Create Module
+              </button>
+            </form>
+
+            <form id="addLessonForm" class="studio-card">
+              <h3>2. Add Lesson to Module</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="lessonModuleSelect">Target Module</label>
+                  <select id="lessonModuleSelect" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="lessonDuration">Duration</label>
+                  <input
+                    type="text"
+                    id="lessonDuration"
+                    placeholder="e.g. 20 min"
+                    value="20 min"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="lessonTitle">Lesson Title</label>
+                <input
+                  type="text"
+                  id="lessonTitle"
+                  placeholder="e.g. Spotting Repeating Cycles"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="lessonObjective">Learning Objective</label>
+                <input
+                  type="text"
+                  id="lessonObjective"
+                  placeholder="Students will be able to..."
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="lessonConcept"
+                  >Stage 1: Concept & Worked Example</label
+                >
+                <textarea
+                  id="lessonConcept"
+                  rows="3"
+                  placeholder="Explain the idea clearly and give a concrete example..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="lessonQuestion">Stage 2: Practice Question</label>
+                <input
+                  type="text"
+                  id="lessonQuestion"
+                  placeholder="Enter a check-for-understanding question"
+                  required
+                />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="lessonOptions">Options (comma-separated)</label>
+                  <input
+                    type="text"
+                    id="lessonOptions"
+                    placeholder="Option A, Option B, Option C, Option D"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="lessonAnswerIdx">Correct Option # (1–4)</label>
+                  <input
+                    type="number"
+                    id="lessonAnswerIdx"
+                    min="1"
+                    max="4"
+                    value="1"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="lessonExplanation">Answer Explanation</label>
+                <input
+                  type="text"
+                  id="lessonExplanation"
+                  placeholder="Why is this answer correct?"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="lessonProject">Stage 3: Mini-Build Challenge</label>
+                <input
+                  type="text"
+                  id="lessonProject"
+                  placeholder="Hands-on creative task to complete the lesson"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="lessonCoachNote"
+                  >Coach / Parent Tip (Optional)</label
+                >
+                <input
+                  type="text"
+                  id="lessonCoachNote"
+                  placeholder="Guiding prompt or common mistake to watch for"
+                />
+              </div>
+
+              <button type="submit" class="btn-primary full-btn">
+                Add Lesson to Curriculum
+              </button>
+            </form>
+          </div>
+          <p class="studio-toast" id="studioToast"></p>
+        </div>
+      </section>
+
+      <!-- Module & Lesson Catalog -->
+      <section id="catalog" class="section-block">
+        <div class="container">
+          <div class="personal-bar" id="personalBar">
+            <div>
+              <strong id="greetingText">Welcome, Guest Learner</strong>
+              <p id="nextUpText">
+                Sign in to save your track preferences and weekly goal.
+              </p>
+            </div>
+            <div class="personal-controls" id="personalControls" hidden>
+              <label for="goalSelect">Weekly Goal:</label>
+              <select id="goalSelect">
+                <option value="2">2 lessons / week</option>
+                <option value="3">3 lessons / week</option>
+                <option value="5">5 lessons / week</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="tracks-top">
+            <div class="section-head">
+              <span class="eyebrow">01 / Syllabus</span>
+              <h2 class="section-title">Curriculum Modules</h2>
+            </div>
+
+            <div
+              class="filter-bar"
+              role="group"
+              aria-label="Filter by age track"
+            >
+              <button type="button" class="filter-btn active" data-filter="all">
+                All Tracks
+              </button>
+              <button type="button" class="filter-btn" data-filter="junior">
+                Ages 7–10
+              </button>
+              <button type="button" class="filter-btn" data-filter="builder">
+                Ages 11–14
+              </button>
+            </div>
+          </div>
+
+          <div class="modules-grid" id="modulesGrid"></div>
+        </div>
+      </section>
+
+      <!-- Interactive 3-Stage Lesson Player -->
+      <section id="workspace" class="section-block alt-bg">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">02 / Learning Workspace</span>
+            <h2 class="section-title">Lesson Player</h2>
+          </div>
+
+          <div class="player-shell" id="lessonPlayer">
+            <div class="player-topbar">
+              <div>
+                <span class="card-tag" id="playerModuleTag">Module</span>
+                <span class="player-meta" id="playerDuration"></span>
+              </div>
+              <button type="button" class="coach-toggle" id="coachToggleBtn">
+                Coach Notes: Off
+              </button>
+            </div>
+
+            <h3 class="player-title" id="playerTitle">Select a lesson above</h3>
+            <p class="player-objective" id="playerObjective"></p>
+
+            <div class="coach-box" id="coachBox" hidden>
+              <strong>Coach / Parent Facilitation Note:</strong>
+              <span id="coachNoteText"></span>
+            </div>
+
+            <div class="stage-tabs" role="tablist">
+              <button type="button" class="stage-tab active" data-stage="0">
+                1. Learn & Example
+              </button>
+              <button type="button" class="stage-tab" data-stage="1">
+                2. Practice Check
+              </button>
+              <button type="button" class="stage-tab" data-stage="2">
+                3. Mini-Build
+              </button>
+            </div>
+
+            <div class="stage-panel" id="stage0">
+              <div class="concept-box" id="playerConcept"></div>
+              <div class="stage-actions">
+                <button type="button" class="btn-primary" id="toPracticeBtn">
+                  Continue to Practice →
+                </button>
+              </div>
+            </div>
+
+            <div class="stage-panel" id="stage1" hidden>
+              <h4 class="practice-q" id="playerQuestion"></h4>
+              <div class="lab-options" id="playerOptions"></div>
+              <p class="lab-feedback" id="playerFeedback"></p>
+              <div class="stage-actions">
+                <button type="button" class="btn-secondary" id="backToLearnBtn">
+                  ← Review Concept
+                </button>
+                <button type="button" class="btn-primary" id="toBuildBtn">
+                  Continue to Mini-Build →
+                </button>
+              </div>
+            </div>
+
+            <div class="stage-panel" id="stage2" hidden>
+              <div class="build-box">
+                <span class="eyebrow">Hands-On Challenge</span>
+                <p id="playerProject"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="buildReflection">
+                  Learner Notes / Solution Draft (Saved automatically)
+                </label>
+                <textarea
+                  id="buildReflection"
+                  rows="3"
+                  placeholder="Write down your rule, steps, or link to what you built..."
+                ></textarea>
+              </div>
+
+              <div class="stage-actions">
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  id="backToPracticeBtn"
+                >
+                  ← Back to Practice
+                </button>
+                <button
+                  type="button"
+                  class="btn-primary"
+                  id="completeLessonBtn"
+                >
+                  Mark Lesson Complete ✓
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Learner Skill & Progress Dashboard -->
+      <section id="progress" class="section-block">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">03 / Mastery</span>
+            <h2 class="section-title">Learner Progress & Skills</h2>
+          </div>
+
+          <div class="progress-grid" id="progressGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <span class="footer-brand">Fikr Academy</span>
+        <span class="footer-note">Modular EdTech Curriculum Engine</span>
+      </div>
+    </footer>
+
+    <!-- Cohort Registration Modal -->
+    <div class="modal-backdrop" id="accessModal" hidden>
+      <div
+        class="modal-box"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <button
+          type="button"
+          class="modal-close"
+          id="closeModal"
+          aria-label="Close modal"
+        >
+          ✕
+        </button>
+        <span class="eyebrow">Early Cohort</span>
+        <h2 id="modalTitle">Join Fikr Academy</h2>
+        <p class="modal-sub">
+          Reserve a spot for upcoming workshops and interactive modules.
+        </p>
+
+        <form id="accessForm" novalidate>
+          <div class="form-group">
+            <label for="parentName">Parent or Educator Name</label>
+            <input
+              type="text"
+              id="parentName"
+              placeholder="e.g. Sami Ben Ali"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="emailInput">Email Address</label>
+            <input
+              type="email"
+              id="emailInput"
+              placeholder="name@example.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="trackSelect">Preferred Age Track</label>
+            <select id="trackSelect">
+              <option value="junior">Ages 7–10 (Foundation)</option>
+              <option value="builder">Ages 11–14 (Builder)</option>
+            </select>
+          </div>
+
+          <p class="form-error" id="formError"></p>
+          <button type="submit" class="btn-primary full-btn">
+            Confirm Registration
+          </button>
+        </form>
+
+        <div class="form-success" id="formSuccess" hidden>
+          <h3>Spot Reserved!</h3>
+          <p id="successMsg"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auth Modal (Log In / Sign Up) -->
+    <div class="modal-backdrop" id="authModal" hidden>
+      <div
+        class="modal-box"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="authModalTitle"
+      >
+        <button
+          type="button"
+          class="modal-close"
+          id="closeAuthModal"
+          aria-label="Close modal"
+        >
+          ✕
+        </button>
+        <span class="eyebrow">Learner & Coach Account</span>
+        <h2 id="authModalTitle">Sign In</h2>
+
+        <div class="auth-tabs">
+          <button type="button" class="stage-tab active" id="tabLogin">
+            Log In
+          </button>
+          <button type="button" class="stage-tab" id="tabSignup">
+            Sign Up
+          </button>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" required />
+          </div>
+          <p class="form-error" id="loginError"></p>
+          <button type="submit" class="btn-primary full-btn">Log In</button>
+        </form>
+
+        <form id="signupForm" hidden novalidate>
+          <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <input type="text" id="signupName" required />
+          </div>
+          <div class="form-group">
+            <label for="signupEmail">Email</label>
+            <input type="email" id="signupEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="signupPassword">Password</label>
+            <input type="password" id="signupPassword" minlength="4" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="signupRole">Role</label>
+              <select id="signupRole">
+                <option value="student">Student</option>
+                <option value="coach">Coach / Mentor</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="signupTrack">Preferred Track</label>
+              <select id="signupTrack">
+                <option value="all">All Tracks</option>
+                <option value="junior">Ages 7–10</option>
+                <option value="builder">Ages 11–14</option>
+              </select>
+            </div>
+          </div>
+          <p class="form-error" id="signupError"></p>
+          <button type="submit" class="btn-primary full-btn">
+            Create Account
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="Fikr-auth.js"></script>
+    <script src="Fikr-store.js"></script>
+    <script src="Fikr-js.js"></script>
+  </body>
+</html>
